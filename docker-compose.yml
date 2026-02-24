@@ -1,0 +1,23 @@
+services:
+  n8n:
+    build: .
+    image: deepblue-n8n-custom:latest
+    container_name: n8n
+    restart: always
+    ports:
+      - "${N8N_PORT:-5678}:5678"
+    environment:
+      - GENERIC_TIMEZONE=${TZ:-Asia/Seoul}
+      - TZ=${TZ:-Asia/Seoul}
+      - N8N_LOG_LEVEL=info
+      - NODES_EXCLUDE=[]
+      - NODE_FUNCTION_ALLOW_EXTERNAL=*
+      - NODE_FUNCTION_ALLOW_BUILTIN=*
+      # 네이티브 Ollama 또는 다른 컨테이너 연동용
+      - OLLAMA_HOST=${OLLAMA_HOST}
+      # .env에 정의된 MAC 주소를 스크립트에서 process.env.변수명 으로 사용 가능
+      - NAS_WOL_TARGET_MAC=${NAS_WOL_TARGET_MAC}
+      - NAS_WOL_BROADCAST_ADDR=${NAS_WOL_BROADCAST_ADDR}
+    volumes:
+      - ${N8N_DATA_PATH:-~/.n8n}:/home/node/.n8n
+      - ${DATA_STORAGE_PATH:-~/.local/share/poca}:/data

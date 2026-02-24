@@ -1,0 +1,6 @@
+# .gitignore
+.env
+n8n_data/
+poca_storage/
+*.log
+.DS_Store
